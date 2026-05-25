@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gold-glow: rgba(251, 191, 36, 0.15);
+  --green-glow: rgba(52, 211, 153, 0.12);
+  --red-glow: rgba(248, 113, 113, 0.12);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: #080a0f;
+  color: #e2e8f0;
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+/* Subtle grid background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(251,191,36,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(251,191,36,0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#root { position: relative; z-index: 1; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: #0d1117; }
+::-webkit-scrollbar-thumb { background: #243044; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #d97706; }
+
+/* Recharts overrides */
+.recharts-tooltip-wrapper { outline: none; }
+.recharts-default-tooltip {
+  background: #131920 !important;
+  border: 1px solid #243044 !important;
+  border-radius: 8px !important;
+  color: #e2e8f0 !important;
+  font-family: 'DM Mono', monospace !important;
+  font-size: 12px !important;
+}

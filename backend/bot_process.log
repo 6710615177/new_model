@@ -1,0 +1,745 @@
+2026-05-25 15:46:46.668522: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-05-25 15:46:48.677690: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[SYSTEM] Starting Hybrid AI Firm (LSTM + MoE) — Web-Controlled Mode
+[SYSTEM] Pending signal file: pending_signal.json
+[SYSTEM] User decision timeout: 300s
+
+=================================================================
+AI HYBRID ENGINE SESSION: 2026-05-25 15:46:57
+=================================================================
+
+[ CN240 MT5 METRICS ]
+  * Status                      : No Closed Trades
+  * Unrealized P/L              :     0.00 THB
+
+[ ASSETS ] Cash: 1,500.00 | Gold: 0.0000g | NAV: 1,500.00
+[LSTM] Model unavailable: File not found: filepath=models/gold_model.keras. Please ensure the file is an accessible `.keras` zip file.
+Traceback (most recent call last):
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 670, in <module>
+    run_firm()
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 544, in run_firm
+    print(f"\n[ \U0001f9e0 LSTM ENGINE ] Probability: {lstm_prob} -> Signal: {lstm_sig}")
+  File "C:\Users\This-Pc\AppData\Local\Programs\Python\Python310\lib\encodings\cp874.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f9e0' in position 4: character maps to <undefined>
+2026-05-25 15:47:06.444202: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-05-25 15:47:08.356135: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[SYSTEM] Starting Hybrid AI Firm (LSTM + MoE) — Web-Controlled Mode
+[SYSTEM] Pending signal file: pending_signal.json
+[SYSTEM] User decision timeout: 300s
+
+=================================================================
+AI HYBRID ENGINE SESSION: 2026-05-25 15:47:12
+=================================================================
+
+[ CN240 MT5 METRICS ]
+  * Status                      : No Closed Trades
+  * Unrealized P/L              :     0.00 THB
+
+[ ASSETS ] Cash: 1,500.00 | Gold: 0.0000g | NAV: 1,500.00
+[LSTM] Model unavailable: File not found: filepath=models/gold_model.keras. Please ensure the file is an accessible `.keras` zip file.
+Traceback (most recent call last):
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 670, in <module>
+    run_firm()
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 544, in run_firm
+    print(f"\n[ \U0001f9e0 LSTM ENGINE ] Probability: {lstm_prob} -> Signal: {lstm_sig}")
+  File "C:\Users\This-Pc\AppData\Local\Programs\Python\Python310\lib\encodings\cp874.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f9e0' in position 4: character maps to <undefined>
+2026-05-25 15:47:26.652985: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-05-25 15:47:34.432570: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-05-25 15:47:36.290992: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[SYSTEM] Starting Hybrid AI Firm (LSTM + MoE) — Web-Controlled Mode
+[SYSTEM] Pending signal file: pending_signal.json
+[SYSTEM] User decision timeout: 300s
+
+=================================================================
+AI HYBRID ENGINE SESSION: 2026-05-25 15:47:41
+=================================================================
+
+[ CN240 MT5 METRICS ]
+  * Status                      : No Closed Trades
+  * Unrealized P/L              :     0.00 THB
+
+[ ASSETS ] Cash: 1,500.00 | Gold: 0.0000g | NAV: 1,500.00
+[LSTM] Model unavailable: File not found: filepath=models/gold_model.keras. Please ensure the file is an accessible `.keras` zip file.
+Traceback (most recent call last):
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 670, in <module>
+    run_firm()
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 544, in run_firm
+    print(f"\n[ \U0001f9e0 LSTM ENGINE ] Probability: {lstm_prob} -> Signal: {lstm_sig}")
+  File "C:\Users\This-Pc\AppData\Local\Programs\Python\Python310\lib\encodings\cp874.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f9e0' in position 4: character maps to <undefined>
+2026-05-25 15:50:39.817207: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-05-25 15:50:42.244395: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[SYSTEM] Starting Hybrid AI Firm (LSTM + MoE) — Web-Controlled Mode
+[SYSTEM] Pending signal file: pending_signal.json
+[SYSTEM] User decision timeout: 300s
+
+=================================================================
+AI HYBRID ENGINE SESSION: 2026-05-25 15:50:48
+=================================================================
+
+[ CN240 MT5 METRICS ]
+  * Status                      : No Closed Trades
+  * Unrealized P/L              :     0.00 THB
+
+[ ASSETS ] Cash: 1,500.00 | Gold: 0.0000g | NAV: 1,500.00
+[LSTM] Model unavailable: File not found: filepath=models/gold_model.keras. Please ensure the file is an accessible `.keras` zip file.
+Traceback (most recent call last):
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 670, in <module>
+    run_firm()
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 544, in run_firm
+    print(f"\n[ \U0001f9e0 LSTM ENGINE ] Probability: {lstm_prob} -> Signal: {lstm_sig}")
+  File "C:\Users\This-Pc\AppData\Local\Programs\Python\Python310\lib\encodings\cp874.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f9e0' in position 4: character maps to <undefined>
+2026-05-25 15:50:59.161796: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-05-25 15:51:01.084595: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[SYSTEM] Starting Hybrid AI Firm (LSTM + MoE) — Web-Controlled Mode
+[SYSTEM] Pending signal file: pending_signal.json
+[SYSTEM] User decision timeout: 300s
+
+=================================================================
+AI HYBRID ENGINE SESSION: 2026-05-25 15:51:06
+=================================================================
+
+[ CN240 MT5 METRICS ]
+  * Status                      : No Closed Trades
+  * Unrealized P/L              :     0.00 THB
+
+[ ASSETS ] Cash: 1,500.00 | Gold: 0.0000g | NAV: 1,500.00
+[LSTM] Model unavailable: File not found: filepath=models/gold_model.keras. Please ensure the file is an accessible `.keras` zip file.
+Traceback (most recent call last):
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 670, in <module>
+    run_firm()
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 544, in run_firm
+    print(f"\n[ \U0001f9e0 LSTM ENGINE ] Probability: {lstm_prob} -> Signal: {lstm_sig}")
+  File "C:\Users\This-Pc\AppData\Local\Programs\Python\Python310\lib\encodings\cp874.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f9e0' in position 4: character maps to <undefined>
+2026-05-25 15:51:18.921099: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-05-25 15:51:20.764633: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[SYSTEM] Starting Hybrid AI Firm (LSTM + MoE) — Web-Controlled Mode
+[SYSTEM] Pending signal file: pending_signal.json
+[SYSTEM] User decision timeout: 300s
+
+=================================================================
+AI HYBRID ENGINE SESSION: 2026-05-25 15:51:25
+=================================================================
+
+[ CN240 MT5 METRICS ]
+  * Status                      : No Closed Trades
+  * Unrealized P/L              :     0.00 THB
+
+[ ASSETS ] Cash: 1,500.00 | Gold: 0.0000g | NAV: 1,500.00
+[LSTM] Model unavailable: File not found: filepath=models/gold_model.keras. Please ensure the file is an accessible `.keras` zip file.
+Traceback (most recent call last):
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 670, in <module>
+    run_firm()
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 544, in run_firm
+    print(f"\n[ \U0001f9e0 LSTM ENGINE ] Probability: {lstm_prob} -> Signal: {lstm_sig}")
+  File "C:\Users\This-Pc\AppData\Local\Programs\Python\Python310\lib\encodings\cp874.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f9e0' in position 4: character maps to <undefined>
+2026-05-25 15:51:38.966253: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-05-25 15:51:40.826364: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[SYSTEM] Starting Hybrid AI Firm (LSTM + MoE) — Web-Controlled Mode
+[SYSTEM] Pending signal file: pending_signal.json
+[SYSTEM] User decision timeout: 300s
+
+=================================================================
+AI HYBRID ENGINE SESSION: 2026-05-25 15:51:45
+=================================================================
+
+[ CN240 MT5 METRICS ]
+  * Status                      : No Closed Trades
+  * Unrealized P/L              :     0.00 THB
+
+[ ASSETS ] Cash: 1,500.00 | Gold: 0.0000g | NAV: 1,500.00
+[LSTM] Model unavailable: File not found: filepath=models/gold_model.keras. Please ensure the file is an accessible `.keras` zip file.
+Traceback (most recent call last):
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 670, in <module>
+    run_firm()
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 544, in run_firm
+    print(f"\n[ \U0001f9e0 LSTM ENGINE ] Probability: {lstm_prob} -> Signal: {lstm_sig}")
+  File "C:\Users\This-Pc\AppData\Local\Programs\Python\Python310\lib\encodings\cp874.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f9e0' in position 4: character maps to <undefined>
+2026-05-25 15:51:58.980692: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-05-25 15:52:00.840912: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[SYSTEM] Starting Hybrid AI Firm (LSTM + MoE) — Web-Controlled Mode
+[SYSTEM] Pending signal file: pending_signal.json
+[SYSTEM] User decision timeout: 300s
+
+=================================================================
+AI HYBRID ENGINE SESSION: 2026-05-25 15:52:05
+=================================================================
+
+[ CN240 MT5 METRICS ]
+  * Status                      : No Closed Trades
+  * Unrealized P/L              :     0.00 THB
+
+[ ASSETS ] Cash: 1,500.00 | Gold: 0.0000g | NAV: 1,500.00
+[LSTM] Model unavailable: File not found: filepath=models/gold_model.keras. Please ensure the file is an accessible `.keras` zip file.
+Traceback (most recent call last):
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 670, in <module>
+    run_firm()
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 544, in run_firm
+    print(f"\n[ \U0001f9e0 LSTM ENGINE ] Probability: {lstm_prob} -> Signal: {lstm_sig}")
+  File "C:\Users\This-Pc\AppData\Local\Programs\Python\Python310\lib\encodings\cp874.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f9e0' in position 4: character maps to <undefined>
+2026-05-25 15:52:18.968231: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-05-25 15:52:20.828045: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[SYSTEM] Starting Hybrid AI Firm (LSTM + MoE) — Web-Controlled Mode
+[SYSTEM] Pending signal file: pending_signal.json
+[SYSTEM] User decision timeout: 300s
+
+=================================================================
+AI HYBRID ENGINE SESSION: 2026-05-25 15:52:25
+=================================================================
+
+[ CN240 MT5 METRICS ]
+  * Status                      : No Closed Trades
+  * Unrealized P/L              :     0.00 THB
+
+[ ASSETS ] Cash: 1,500.00 | Gold: 0.0000g | NAV: 1,500.00
+[LSTM] Model unavailable: File not found: filepath=models/gold_model.keras. Please ensure the file is an accessible `.keras` zip file.
+Traceback (most recent call last):
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 670, in <module>
+    run_firm()
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 544, in run_firm
+    print(f"\n[ \U0001f9e0 LSTM ENGINE ] Probability: {lstm_prob} -> Signal: {lstm_sig}")
+  File "C:\Users\This-Pc\AppData\Local\Programs\Python\Python310\lib\encodings\cp874.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f9e0' in position 4: character maps to <undefined>
+2026-05-25 15:52:39.075552: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-05-25 15:52:40.916438: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[SYSTEM] Starting Hybrid AI Firm (LSTM + MoE) — Web-Controlled Mode
+[SYSTEM] Pending signal file: pending_signal.json
+[SYSTEM] User decision timeout: 300s
+
+=================================================================
+AI HYBRID ENGINE SESSION: 2026-05-25 15:52:46
+=================================================================
+
+[ CN240 MT5 METRICS ]
+  * Status                      : No Closed Trades
+  * Unrealized P/L              :     0.00 THB
+
+[ ASSETS ] Cash: 1,500.00 | Gold: 0.0000g | NAV: 1,500.00
+[LSTM] Model unavailable: File not found: filepath=models/gold_model.keras. Please ensure the file is an accessible `.keras` zip file.
+Traceback (most recent call last):
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 670, in <module>
+    run_firm()
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 544, in run_firm
+    print(f"\n[ \U0001f9e0 LSTM ENGINE ] Probability: {lstm_prob} -> Signal: {lstm_sig}")
+  File "C:\Users\This-Pc\AppData\Local\Programs\Python\Python310\lib\encodings\cp874.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f9e0' in position 4: character maps to <undefined>
+2026-05-25 15:52:59.059472: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-05-25 15:53:00.918175: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[SYSTEM] Starting Hybrid AI Firm (LSTM + MoE) — Web-Controlled Mode
+[SYSTEM] Pending signal file: pending_signal.json
+[SYSTEM] User decision timeout: 300s
+
+=================================================================
+AI HYBRID ENGINE SESSION: 2026-05-25 15:53:05
+=================================================================
+
+[ CN240 MT5 METRICS ]
+  * Status                      : No Closed Trades
+  * Unrealized P/L              :     0.00 THB
+
+[ ASSETS ] Cash: 1,500.00 | Gold: 0.0000g | NAV: 1,500.00
+[LSTM] Model unavailable: File not found: filepath=models/gold_model.keras. Please ensure the file is an accessible `.keras` zip file.
+Traceback (most recent call last):
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 670, in <module>
+    run_firm()
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 544, in run_firm
+    print(f"\n[ \U0001f9e0 LSTM ENGINE ] Probability: {lstm_prob} -> Signal: {lstm_sig}")
+  File "C:\Users\This-Pc\AppData\Local\Programs\Python\Python310\lib\encodings\cp874.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f9e0' in position 4: character maps to <undefined>
+2026-05-25 15:53:18.888774: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-05-25 15:53:20.732412: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[SYSTEM] Starting Hybrid AI Firm (LSTM + MoE) — Web-Controlled Mode
+[SYSTEM] Pending signal file: pending_signal.json
+[SYSTEM] User decision timeout: 300s
+
+=================================================================
+AI HYBRID ENGINE SESSION: 2026-05-25 15:53:25
+=================================================================
+
+[ CN240 MT5 METRICS ]
+  * Status                      : No Closed Trades
+  * Unrealized P/L              :     0.00 THB
+
+[ ASSETS ] Cash: 1,500.00 | Gold: 0.0000g | NAV: 1,500.00
+[LSTM] Model unavailable: File not found: filepath=models/gold_model.keras. Please ensure the file is an accessible `.keras` zip file.
+Traceback (most recent call last):
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 670, in <module>
+    run_firm()
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 544, in run_firm
+    print(f"\n[ \U0001f9e0 LSTM ENGINE ] Probability: {lstm_prob} -> Signal: {lstm_sig}")
+  File "C:\Users\This-Pc\AppData\Local\Programs\Python\Python310\lib\encodings\cp874.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f9e0' in position 4: character maps to <undefined>
+2026-05-25 15:53:39.016071: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-05-25 15:53:40.842387: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[SYSTEM] Starting Hybrid AI Firm (LSTM + MoE) — Web-Controlled Mode
+[SYSTEM] Pending signal file: pending_signal.json
+[SYSTEM] User decision timeout: 300s
+
+=================================================================
+AI HYBRID ENGINE SESSION: 2026-05-25 15:53:45
+=================================================================
+
+[ CN240 MT5 METRICS ]
+  * Status                      : No Closed Trades
+  * Unrealized P/L              :     0.00 THB
+
+[ ASSETS ] Cash: 1,500.00 | Gold: 0.0000g | NAV: 1,500.00
+[LSTM] Model unavailable: File not found: filepath=models/gold_model.keras. Please ensure the file is an accessible `.keras` zip file.
+Traceback (most recent call last):
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 670, in <module>
+    run_firm()
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 544, in run_firm
+    print(f"\n[ \U0001f9e0 LSTM ENGINE ] Probability: {lstm_prob} -> Signal: {lstm_sig}")
+  File "C:\Users\This-Pc\AppData\Local\Programs\Python\Python310\lib\encodings\cp874.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f9e0' in position 4: character maps to <undefined>
+2026-05-25 15:53:58.931458: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-05-25 15:54:00.745097: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[SYSTEM] Starting Hybrid AI Firm (LSTM + MoE) — Web-Controlled Mode
+[SYSTEM] Pending signal file: pending_signal.json
+[SYSTEM] User decision timeout: 300s
+
+=================================================================
+AI HYBRID ENGINE SESSION: 2026-05-25 15:54:05
+=================================================================
+
+[ CN240 MT5 METRICS ]
+  * Status                      : No Closed Trades
+  * Unrealized P/L              :     0.00 THB
+
+[ ASSETS ] Cash: 1,500.00 | Gold: 0.0000g | NAV: 1,500.00
+[LSTM] Model unavailable: File not found: filepath=models/gold_model.keras. Please ensure the file is an accessible `.keras` zip file.
+Traceback (most recent call last):
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 670, in <module>
+    run_firm()
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 544, in run_firm
+    print(f"\n[ \U0001f9e0 LSTM ENGINE ] Probability: {lstm_prob} -> Signal: {lstm_sig}")
+  File "C:\Users\This-Pc\AppData\Local\Programs\Python\Python310\lib\encodings\cp874.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f9e0' in position 4: character maps to <undefined>
+2026-05-25 15:54:19.863285: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-05-25 15:54:21.835316: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[SYSTEM] Starting Hybrid AI Firm (LSTM + MoE) — Web-Controlled Mode
+[SYSTEM] Pending signal file: pending_signal.json
+[SYSTEM] User decision timeout: 300s
+
+=================================================================
+AI HYBRID ENGINE SESSION: 2026-05-25 15:54:26
+=================================================================
+
+[ CN240 MT5 METRICS ]
+  * Status                      : No Closed Trades
+  * Unrealized P/L              :     0.00 THB
+
+[ ASSETS ] Cash: 1,500.00 | Gold: 0.0000g | NAV: 1,500.00
+[LSTM] Model unavailable: File not found: filepath=models/gold_model.keras. Please ensure the file is an accessible `.keras` zip file.
+Traceback (most recent call last):
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 670, in <module>
+    run_firm()
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 544, in run_firm
+    print(f"\n[ \U0001f9e0 LSTM ENGINE ] Probability: {lstm_prob} -> Signal: {lstm_sig}")
+  File "C:\Users\This-Pc\AppData\Local\Programs\Python\Python310\lib\encodings\cp874.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f9e0' in position 4: character maps to <undefined>
+2026-05-25 15:54:39.271918: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-05-25 15:54:41.270070: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[SYSTEM] Starting Hybrid AI Firm (LSTM + MoE) — Web-Controlled Mode
+[SYSTEM] Pending signal file: pending_signal.json
+[SYSTEM] User decision timeout: 300s
+
+=================================================================
+AI HYBRID ENGINE SESSION: 2026-05-25 15:54:47
+=================================================================
+
+[ CN240 MT5 METRICS ]
+  * Status                      : No Closed Trades
+  * Unrealized P/L              :     0.00 THB
+
+[ ASSETS ] Cash: 1,500.00 | Gold: 0.0000g | NAV: 1,500.00
+[LSTM] Model unavailable: File not found: filepath=models/gold_model.keras. Please ensure the file is an accessible `.keras` zip file.
+Traceback (most recent call last):
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 670, in <module>
+    run_firm()
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 544, in run_firm
+    print(f"\n[ \U0001f9e0 LSTM ENGINE ] Probability: {lstm_prob} -> Signal: {lstm_sig}")
+  File "C:\Users\This-Pc\AppData\Local\Programs\Python\Python310\lib\encodings\cp874.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f9e0' in position 4: character maps to <undefined>
+2026-05-25 15:54:59.067508: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-05-25 15:55:00.954811: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[SYSTEM] Starting Hybrid AI Firm (LSTM + MoE) — Web-Controlled Mode
+[SYSTEM] Pending signal file: pending_signal.json
+[SYSTEM] User decision timeout: 300s
+
+=================================================================
+AI HYBRID ENGINE SESSION: 2026-05-25 15:55:06
+=================================================================
+
+[ CN240 MT5 METRICS ]
+  * Status                      : No Closed Trades
+  * Unrealized P/L              :     0.00 THB
+
+[ ASSETS ] Cash: 1,500.00 | Gold: 0.0000g | NAV: 1,500.00
+[LSTM] Model unavailable: File not found: filepath=models/gold_model.keras. Please ensure the file is an accessible `.keras` zip file.
+Traceback (most recent call last):
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 670, in <module>
+    run_firm()
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 544, in run_firm
+    print(f"\n[ \U0001f9e0 LSTM ENGINE ] Probability: {lstm_prob} -> Signal: {lstm_sig}")
+  File "C:\Users\This-Pc\AppData\Local\Programs\Python\Python310\lib\encodings\cp874.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f9e0' in position 4: character maps to <undefined>
+2026-05-25 15:55:19.128038: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-05-25 15:55:20.985591: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[SYSTEM] Starting Hybrid AI Firm (LSTM + MoE) — Web-Controlled Mode
+[SYSTEM] Pending signal file: pending_signal.json
+[SYSTEM] User decision timeout: 300s
+
+=================================================================
+AI HYBRID ENGINE SESSION: 2026-05-25 15:55:26
+=================================================================
+
+[ CN240 MT5 METRICS ]
+  * Status                      : No Closed Trades
+  * Unrealized P/L              :     0.00 THB
+
+[ ASSETS ] Cash: 1,500.00 | Gold: 0.0000g | NAV: 1,500.00
+[LSTM] Model unavailable: File not found: filepath=models/gold_model.keras. Please ensure the file is an accessible `.keras` zip file.
+Traceback (most recent call last):
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 670, in <module>
+    run_firm()
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 544, in run_firm
+    print(f"\n[ \U0001f9e0 LSTM ENGINE ] Probability: {lstm_prob} -> Signal: {lstm_sig}")
+  File "C:\Users\This-Pc\AppData\Local\Programs\Python\Python310\lib\encodings\cp874.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f9e0' in position 4: character maps to <undefined>
+2026-05-25 15:55:39.154282: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-05-25 15:55:40.998629: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[SYSTEM] Starting Hybrid AI Firm (LSTM + MoE) — Web-Controlled Mode
+[SYSTEM] Pending signal file: pending_signal.json
+[SYSTEM] User decision timeout: 300s
+
+=================================================================
+AI HYBRID ENGINE SESSION: 2026-05-25 15:55:46
+=================================================================
+
+[ CN240 MT5 METRICS ]
+  * Status                      : No Closed Trades
+  * Unrealized P/L              :     0.00 THB
+
+[ ASSETS ] Cash: 1,500.00 | Gold: 0.0000g | NAV: 1,500.00
+[LSTM] Model unavailable: File not found: filepath=models/gold_model.keras. Please ensure the file is an accessible `.keras` zip file.
+Traceback (most recent call last):
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 670, in <module>
+    run_firm()
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 544, in run_firm
+    print(f"\n[ \U0001f9e0 LSTM ENGINE ] Probability: {lstm_prob} -> Signal: {lstm_sig}")
+  File "C:\Users\This-Pc\AppData\Local\Programs\Python\Python310\lib\encodings\cp874.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f9e0' in position 4: character maps to <undefined>
+2026-05-25 15:55:59.270363: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-05-25 15:56:01.147349: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[SYSTEM] Starting Hybrid AI Firm (LSTM + MoE) — Web-Controlled Mode
+[SYSTEM] Pending signal file: pending_signal.json
+[SYSTEM] User decision timeout: 300s
+
+=================================================================
+AI HYBRID ENGINE SESSION: 2026-05-25 15:56:06
+=================================================================
+
+[ CN240 MT5 METRICS ]
+  * Status                      : No Closed Trades
+  * Unrealized P/L              :     0.00 THB
+
+[ ASSETS ] Cash: 1,500.00 | Gold: 0.0000g | NAV: 1,500.00
+[LSTM] Model unavailable: File not found: filepath=models/gold_model.keras. Please ensure the file is an accessible `.keras` zip file.
+Traceback (most recent call last):
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 670, in <module>
+    run_firm()
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 544, in run_firm
+    print(f"\n[ \U0001f9e0 LSTM ENGINE ] Probability: {lstm_prob} -> Signal: {lstm_sig}")
+  File "C:\Users\This-Pc\AppData\Local\Programs\Python\Python310\lib\encodings\cp874.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f9e0' in position 4: character maps to <undefined>
+2026-05-25 15:56:19.237707: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-05-25 15:56:21.104764: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[SYSTEM] Starting Hybrid AI Firm (LSTM + MoE) — Web-Controlled Mode
+[SYSTEM] Pending signal file: pending_signal.json
+[SYSTEM] User decision timeout: 300s
+
+=================================================================
+AI HYBRID ENGINE SESSION: 2026-05-25 15:56:26
+=================================================================
+
+[ CN240 MT5 METRICS ]
+  * Status                      : No Closed Trades
+  * Unrealized P/L              :     0.00 THB
+
+[ ASSETS ] Cash: 1,500.00 | Gold: 0.0000g | NAV: 1,500.00
+[LSTM] Model unavailable: File not found: filepath=models/gold_model.keras. Please ensure the file is an accessible `.keras` zip file.
+Traceback (most recent call last):
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 670, in <module>
+    run_firm()
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 544, in run_firm
+    print(f"\n[ \U0001f9e0 LSTM ENGINE ] Probability: {lstm_prob} -> Signal: {lstm_sig}")
+  File "C:\Users\This-Pc\AppData\Local\Programs\Python\Python310\lib\encodings\cp874.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f9e0' in position 4: character maps to <undefined>
+2026-05-25 15:56:39.324085: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-05-25 15:56:41.177874: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[SYSTEM] Starting Hybrid AI Firm (LSTM + MoE) — Web-Controlled Mode
+[SYSTEM] Pending signal file: pending_signal.json
+[SYSTEM] User decision timeout: 300s
+
+=================================================================
+AI HYBRID ENGINE SESSION: 2026-05-25 15:56:46
+=================================================================
+
+[ CN240 MT5 METRICS ]
+  * Status                      : No Closed Trades
+  * Unrealized P/L              :     0.00 THB
+
+[ ASSETS ] Cash: 1,500.00 | Gold: 0.0000g | NAV: 1,500.00
+[LSTM] Model unavailable: File not found: filepath=models/gold_model.keras. Please ensure the file is an accessible `.keras` zip file.
+Traceback (most recent call last):
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 670, in <module>
+    run_firm()
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 544, in run_firm
+    print(f"\n[ \U0001f9e0 LSTM ENGINE ] Probability: {lstm_prob} -> Signal: {lstm_sig}")
+  File "C:\Users\This-Pc\AppData\Local\Programs\Python\Python310\lib\encodings\cp874.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f9e0' in position 4: character maps to <undefined>
+2026-05-25 15:56:59.286005: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-05-25 15:57:01.118849: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[SYSTEM] Starting Hybrid AI Firm (LSTM + MoE) — Web-Controlled Mode
+[SYSTEM] Pending signal file: pending_signal.json
+[SYSTEM] User decision timeout: 300s
+
+=================================================================
+AI HYBRID ENGINE SESSION: 2026-05-25 15:57:06
+=================================================================
+
+[ CN240 MT5 METRICS ]
+  * Status                      : No Closed Trades
+  * Unrealized P/L              :     0.00 THB
+
+[ ASSETS ] Cash: 1,500.00 | Gold: 0.0000g | NAV: 1,500.00
+[LSTM] Model unavailable: File not found: filepath=models/gold_model.keras. Please ensure the file is an accessible `.keras` zip file.
+Traceback (most recent call last):
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 670, in <module>
+    run_firm()
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 544, in run_firm
+    print(f"\n[ \U0001f9e0 LSTM ENGINE ] Probability: {lstm_prob} -> Signal: {lstm_sig}")
+  File "C:\Users\This-Pc\AppData\Local\Programs\Python\Python310\lib\encodings\cp874.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f9e0' in position 4: character maps to <undefined>
+2026-05-25 15:57:19.266949: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-05-25 15:57:21.110949: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[SYSTEM] Starting Hybrid AI Firm (LSTM + MoE) — Web-Controlled Mode
+[SYSTEM] Pending signal file: pending_signal.json
+[SYSTEM] User decision timeout: 300s
+
+=================================================================
+AI HYBRID ENGINE SESSION: 2026-05-25 15:57:26
+=================================================================
+
+[ CN240 MT5 METRICS ]
+  * Status                      : No Closed Trades
+  * Unrealized P/L              :     0.00 THB
+
+[ ASSETS ] Cash: 1,500.00 | Gold: 0.0000g | NAV: 1,500.00
+[LSTM] Model unavailable: File not found: filepath=models/gold_model.keras. Please ensure the file is an accessible `.keras` zip file.
+Traceback (most recent call last):
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 670, in <module>
+    run_firm()
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 544, in run_firm
+    print(f"\n[ \U0001f9e0 LSTM ENGINE ] Probability: {lstm_prob} -> Signal: {lstm_sig}")
+  File "C:\Users\This-Pc\AppData\Local\Programs\Python\Python310\lib\encodings\cp874.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f9e0' in position 4: character maps to <undefined>
+2026-05-25 15:57:39.309917: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-05-25 15:57:41.141593: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[SYSTEM] Starting Hybrid AI Firm (LSTM + MoE) — Web-Controlled Mode
+[SYSTEM] Pending signal file: pending_signal.json
+[SYSTEM] User decision timeout: 300s
+
+=================================================================
+AI HYBRID ENGINE SESSION: 2026-05-25 15:57:46
+=================================================================
+
+[ CN240 MT5 METRICS ]
+  * Status                      : No Closed Trades
+  * Unrealized P/L              :     0.00 THB
+
+[ ASSETS ] Cash: 1,500.00 | Gold: 0.0000g | NAV: 1,500.00
+[LSTM] Model unavailable: File not found: filepath=models/gold_model.keras. Please ensure the file is an accessible `.keras` zip file.
+Traceback (most recent call last):
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 670, in <module>
+    run_firm()
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 544, in run_firm
+    print(f"\n[ \U0001f9e0 LSTM ENGINE ] Probability: {lstm_prob} -> Signal: {lstm_sig}")
+  File "C:\Users\This-Pc\AppData\Local\Programs\Python\Python310\lib\encodings\cp874.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f9e0' in position 4: character maps to <undefined>
+2026-05-25 15:57:59.329950: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-05-25 15:58:01.226346: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[SYSTEM] Starting Hybrid AI Firm (LSTM + MoE) — Web-Controlled Mode
+[SYSTEM] Pending signal file: pending_signal.json
+[SYSTEM] User decision timeout: 300s
+
+=================================================================
+AI HYBRID ENGINE SESSION: 2026-05-25 15:58:06
+=================================================================
+
+[ CN240 MT5 METRICS ]
+  * Status                      : No Closed Trades
+  * Unrealized P/L              :     0.00 THB
+
+[ ASSETS ] Cash: 1,500.00 | Gold: 0.0000g | NAV: 1,500.00
+[LSTM] Model unavailable: File not found: filepath=models/gold_model.keras. Please ensure the file is an accessible `.keras` zip file.
+Traceback (most recent call last):
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 670, in <module>
+    run_firm()
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 544, in run_firm
+    print(f"\n[ \U0001f9e0 LSTM ENGINE ] Probability: {lstm_prob} -> Signal: {lstm_sig}")
+  File "C:\Users\This-Pc\AppData\Local\Programs\Python\Python310\lib\encodings\cp874.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f9e0' in position 4: character maps to <undefined>
+2026-05-25 15:58:19.327849: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-05-25 15:58:21.251627: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[SYSTEM] Starting Hybrid AI Firm (LSTM + MoE) — Web-Controlled Mode
+[SYSTEM] Pending signal file: pending_signal.json
+[SYSTEM] User decision timeout: 300s
+
+=================================================================
+AI HYBRID ENGINE SESSION: 2026-05-25 15:58:26
+=================================================================
+
+[ CN240 MT5 METRICS ]
+  * Status                      : No Closed Trades
+  * Unrealized P/L              :     0.00 THB
+
+[ ASSETS ] Cash: 1,500.00 | Gold: 0.0000g | NAV: 1,500.00
+[LSTM] Model unavailable: File not found: filepath=models/gold_model.keras. Please ensure the file is an accessible `.keras` zip file.
+Traceback (most recent call last):
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 670, in <module>
+    run_firm()
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 544, in run_firm
+    print(f"\n[ \U0001f9e0 LSTM ENGINE ] Probability: {lstm_prob} -> Signal: {lstm_sig}")
+  File "C:\Users\This-Pc\AppData\Local\Programs\Python\Python310\lib\encodings\cp874.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f9e0' in position 4: character maps to <undefined>
+2026-05-25 15:58:39.276958: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-05-25 15:58:41.098269: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[SYSTEM] Starting Hybrid AI Firm (LSTM + MoE) — Web-Controlled Mode
+[SYSTEM] Pending signal file: pending_signal.json
+[SYSTEM] User decision timeout: 300s
+
+=================================================================
+AI HYBRID ENGINE SESSION: 2026-05-25 15:58:46
+=================================================================
+
+[ CN240 MT5 METRICS ]
+  * Status                      : No Closed Trades
+  * Unrealized P/L              :     0.00 THB
+
+[ ASSETS ] Cash: 1,500.00 | Gold: 0.0000g | NAV: 1,500.00
+[LSTM] Model unavailable: File not found: filepath=models/gold_model.keras. Please ensure the file is an accessible `.keras` zip file.
+Traceback (most recent call last):
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 670, in <module>
+    run_firm()
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 544, in run_firm
+    print(f"\n[ \U0001f9e0 LSTM ENGINE ] Probability: {lstm_prob} -> Signal: {lstm_sig}")
+  File "C:\Users\This-Pc\AppData\Local\Programs\Python\Python310\lib\encodings\cp874.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f9e0' in position 4: character maps to <undefined>
+2026-05-25 15:58:59.388779: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-05-25 15:59:01.243598: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[SYSTEM] Starting Hybrid AI Firm (LSTM + MoE) — Web-Controlled Mode
+[SYSTEM] Pending signal file: pending_signal.json
+[SYSTEM] User decision timeout: 300s
+
+=================================================================
+AI HYBRID ENGINE SESSION: 2026-05-25 15:59:06
+=================================================================
+
+[ CN240 MT5 METRICS ]
+  * Status                      : No Closed Trades
+  * Unrealized P/L              :     0.00 THB
+
+[ ASSETS ] Cash: 1,500.00 | Gold: 0.0000g | NAV: 1,500.00
+[LSTM] Model unavailable: File not found: filepath=models/gold_model.keras. Please ensure the file is an accessible `.keras` zip file.
+Traceback (most recent call last):
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 670, in <module>
+    run_firm()
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 544, in run_firm
+    print(f"\n[ \U0001f9e0 LSTM ENGINE ] Probability: {lstm_prob} -> Signal: {lstm_sig}")
+  File "C:\Users\This-Pc\AppData\Local\Programs\Python\Python310\lib\encodings\cp874.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f9e0' in position 4: character maps to <undefined>
+2026-05-25 15:59:19.164060: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-05-25 15:59:21.015759: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[SYSTEM] Starting Hybrid AI Firm (LSTM + MoE) — Web-Controlled Mode
+[SYSTEM] Pending signal file: pending_signal.json
+[SYSTEM] User decision timeout: 300s
+
+=================================================================
+AI HYBRID ENGINE SESSION: 2026-05-25 15:59:26
+=================================================================
+
+[ CN240 MT5 METRICS ]
+  * Status                      : No Closed Trades
+  * Unrealized P/L              :     0.00 THB
+
+[ ASSETS ] Cash: 1,500.00 | Gold: 0.0000g | NAV: 1,500.00
+[LSTM] Model unavailable: File not found: filepath=models/gold_model.keras. Please ensure the file is an accessible `.keras` zip file.
+Traceback (most recent call last):
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 670, in <module>
+    run_firm()
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 544, in run_firm
+    print(f"\n[ \U0001f9e0 LSTM ENGINE ] Probability: {lstm_prob} -> Signal: {lstm_sig}")
+  File "C:\Users\This-Pc\AppData\Local\Programs\Python\Python310\lib\encodings\cp874.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f9e0' in position 4: character maps to <undefined>
+2026-05-25 15:59:39.433569: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-05-25 15:59:41.376319: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[SYSTEM] Starting Hybrid AI Firm (LSTM + MoE) — Web-Controlled Mode
+[SYSTEM] Pending signal file: pending_signal.json
+[SYSTEM] User decision timeout: 300s
+
+=================================================================
+AI HYBRID ENGINE SESSION: 2026-05-25 15:59:46
+=================================================================
+
+[ CN240 MT5 METRICS ]
+  * Status                      : No Closed Trades
+  * Unrealized P/L              :     0.00 THB
+
+[ ASSETS ] Cash: 1,500.00 | Gold: 0.0000g | NAV: 1,500.00
+[LSTM] Model unavailable: File not found: filepath=models/gold_model.keras. Please ensure the file is an accessible `.keras` zip file.
+Traceback (most recent call last):
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 670, in <module>
+    run_firm()
+  File "C:\Users\This-Pc\OneDrive\เอกสาร\2400_000\gold-dashboard\backend\ai_trading_firm_next.py", line 544, in run_firm
+    print(f"\n[ \U0001f9e0 LSTM ENGINE ] Probability: {lstm_prob} -> Signal: {lstm_sig}")
+  File "C:\Users\This-Pc\AppData\Local\Programs\Python\Python310\lib\encodings\cp874.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f9e0' in position 4: character maps to <undefined>
