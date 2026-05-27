@@ -30,15 +30,15 @@ from contextlib import asynccontextmanager
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
-LOG_FILE       = Path(os.getenv("LOG_FILE",       "live_gold_log.json"))
+LOG_FILE = Path(os.getenv("LOG_FILE", "live_gold_log.json"))
 PORTFOLIO_FILE = Path(os.getenv("PORTFOLIO_FILE", "portfolio.json"))
-PENDING_FILE   = Path(os.getenv("PENDING_FILE",   "pending_signal.json"))
+PENDING_FILE = Path(os.getenv("PENDING_FILE", "pending_signal.json"))
 BOT_STATUS_FILE = Path(os.getenv("BOT_STATUS_FILE", "bot_status.json"))
-BOT_SCRIPT     = Path(os.getenv("BOT_SCRIPT",     "ai_trading_firm_next.py"))
-BOT_LOG_FILE   = Path(os.getenv("BOT_LOG_FILE",   "bot_process.log"))
+BOT_SCRIPT = Path(os.getenv("BOT_SCRIPT", "ai_trading_firm_next.py"))
+BOT_LOG_FILE = Path(os.getenv("BOT_LOG_FILE", "bot_process.log"))
 
 STARTING_THB: float = 1500.0
-RISK_FREE_RATE: float = 2.0   # percent per year (Thai savings baseline)
+RISK_FREE_RATE: float = 2.0  # percent per year (Thai savings baseline)
 
 # Global handle for the bot subprocess
 _bot_process: Optional[subprocess.Popen] = None
@@ -56,7 +56,9 @@ async def lifespan(app: FastAPI):
     def launch_bot():
         global _bot_process, _bot_log_handle
         if not BOT_SCRIPT.exists():
-            print(f"[STARTUP] ⚠️  Bot script not found at {BOT_SCRIPT} — skipping auto-start.")
+            print(
+                f"[STARTUP] ⚠️  Bot script not found at {BOT_SCRIPT} — skipping auto-start."
+            )
             return
 
         if _bot_log_handle is None or _bot_log_handle.closed:
@@ -76,10 +78,14 @@ async def lifespan(app: FastAPI):
             if _bot_process is None or _bot_process.poll() is not None:
                 if BOT_SCRIPT.exists():
                     if _bot_process is not None:
-                        print("[MONITOR] Bot process exited unexpectedly; restarting...")
+                        print(
+                            "[MONITOR] Bot process exited unexpectedly; restarting..."
+                        )
                     launch_bot()
                 else:
-                    print(f"[MONITOR] Bot script not found at {BOT_SCRIPT}; retrying in 10s.")
+                    print(
+                        f"[MONITOR] Bot script not found at {BOT_SCRIPT}; retrying in 10s."
+                    )
             await asyncio.sleep(10)
 
     launch_bot()
@@ -112,7 +118,7 @@ app = FastAPI(title="Gold Trading Bot API", version="2.0.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],    # tighten in production
+    allow_origins=["*"],  # tighten in production
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -123,7 +129,6 @@ app.add_middleware(
 # AdvancedTradingAnalytics — server-side telemetry engine
 # ---------------------------------------------------------------------------
 class AdvancedTradingAnalytics:
-
     @staticmethod
     def _parse_date(s: str) -> datetime:
         for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%dT%H:%M:%S", "%Y-%m-%d"):
@@ -153,43 +158,56 @@ class AdvancedTradingAnalytics:
                 try:
                     grams = float(amt_str.split("g")[0].strip())
                     thb = float(amt_str.split("(")[1].split(" ")[0].replace(",", ""))
-                    open_lots.append({
-                        "grams": grams, "thb": thb,
-                        "price_per_g": thb / grams if grams else 0,
-                        "date": date_str,
-                    })
+                    open_lots.append(
+                        {
+                            "grams": grams,
+                            "thb": thb,
+                            "price_per_g": thb / grams if grams else 0,
+                            "date": date_str,
+                        }
+                    )
                 except Exception:
                     pass
 
             elif act == "SELL":
                 try:
                     grams_sold = float(amt_str.split("Sold ")[1].split("g")[0])
-                    thb_recv   = float(amt_str.split("(")[1].split(" ")[0].replace(",", ""))
+                    thb_recv = float(
+                        amt_str.split("(")[1].split(" ")[0].replace(",", "")
+                    )
                     sell_price_g = thb_recv / grams_sold if grams_sold else 0
 
                     while grams_sold > 1e-9 and open_lots:
                         lot = open_lots[0]
                         if lot["grams"] <= grams_sold + 1e-9:
                             profit = lot["grams"] * sell_price_g - lot["thb"]
-                            closed_trades.append({
-                                "buy_amount":  lot["thb"],
-                                "sell_amount": lot["grams"] * sell_price_g,
-                                "days_held":   AdvancedTradingAnalytics._days_held(lot["date"], date_str),
-                                "profit":      profit,
-                            })
+                            closed_trades.append(
+                                {
+                                    "buy_amount": lot["thb"],
+                                    "sell_amount": lot["grams"] * sell_price_g,
+                                    "days_held": AdvancedTradingAnalytics._days_held(
+                                        lot["date"], date_str
+                                    ),
+                                    "profit": profit,
+                                }
+                            )
                             grams_sold -= lot["grams"]
                             open_lots.pop(0)
                         else:
-                            partial_buy  = grams_sold * lot["price_per_g"]
+                            partial_buy = grams_sold * lot["price_per_g"]
                             partial_sell = grams_sold * sell_price_g
-                            closed_trades.append({
-                                "buy_amount":  partial_buy,
-                                "sell_amount": partial_sell,
-                                "days_held":   AdvancedTradingAnalytics._days_held(lot["date"], date_str),
-                                "profit":      partial_sell - partial_buy,
-                            })
+                            closed_trades.append(
+                                {
+                                    "buy_amount": partial_buy,
+                                    "sell_amount": partial_sell,
+                                    "days_held": AdvancedTradingAnalytics._days_held(
+                                        lot["date"], date_str
+                                    ),
+                                    "profit": partial_sell - partial_buy,
+                                }
+                            )
                             lot["grams"] -= grams_sold
-                            lot["thb"]   -= grams_sold * lot["price_per_g"]
+                            lot["thb"] -= grams_sold * lot["price_per_g"]
                             grams_sold = 0
                 except Exception:
                     pass
@@ -204,25 +222,36 @@ class AdvancedTradingAnalytics:
         return closed_trades, unrealized, open_lots
 
     @staticmethod
-    def generate_report(closed_trades: list[dict], unrealized_pl: float, nav: float) -> dict:
+    def generate_report(
+        closed_trades: list[dict], unrealized_pl: float, nav: float
+    ) -> dict:
         if not closed_trades:
             return {
-                "total_trades": 0, "win_rate": 0.0, "total_profit": 0.0,
-                "unrealized_pl": round(unrealized_pl, 2), "sharpe_ratio": 0.0,
-                "avg_win": 0.0, "avg_loss": 0.0, "expectancy": 0.0,
-                "nav": round(nav, 2), "best_annualized_trade": 0.0,
-                "worst_annualized_trade": 0.0, "median_annualized_trade": 0.0,
-                "top_10pct_annualized_trade": 0.0, "bottom_10pct_annualized_trade": 0.0,
-                "xirr": 0.0, "avg_capital_per_year": STARTING_THB,
+                "total_trades": 0,
+                "win_rate": 0.0,
+                "total_profit": 0.0,
+                "unrealized_pl": round(unrealized_pl, 2),
+                "sharpe_ratio": 0.0,
+                "avg_win": 0.0,
+                "avg_loss": 0.0,
+                "expectancy": 0.0,
+                "nav": round(nav, 2),
+                "best_annualized_trade": 0.0,
+                "worst_annualized_trade": 0.0,
+                "median_annualized_trade": 0.0,
+                "top_10pct_annualized_trade": 0.0,
+                "bottom_10pct_annualized_trade": 0.0,
+                "xirr": 0.0,
+                "avg_capital_per_year": STARTING_THB,
             }
 
         profits = [t["profit"] for t in closed_trades]
-        wins    = [p for p in profits if p > 0]
-        losses  = [p for p in profits if p <= 0]
+        wins = [p for p in profits if p > 0]
+        losses = [p for p in profits if p <= 0]
 
-        win_rate   = (len(wins) / len(closed_trades)) * 100
-        avg_win    = float(np.mean(wins))   if wins   else 0.0
-        avg_loss   = float(np.mean(losses)) if losses else 0.0
+        win_rate = (len(wins) / len(closed_trades)) * 100
+        avg_win = float(np.mean(wins)) if wins else 0.0
+        avg_loss = float(np.mean(losses)) if losses else 0.0
         expectancy = float(np.mean(profits))
 
         ann_returns = []
@@ -240,11 +269,11 @@ class AdvancedTradingAnalytics:
         if math.isnan(sharpe) or math.isinf(sharpe):
             sharpe = 0.0
 
-        best_ann   = float(np.max(ann_returns))        if ann_returns else 0.0
-        worst_ann  = float(np.min(ann_returns))        if ann_returns else 0.0
-        median_ann = float(np.median(ann_returns))     if ann_returns else 0.0
-        top10      = float(np.percentile(ann_returns, 90)) if ann_returns else 0.0
-        bottom10   = float(np.percentile(ann_returns, 10)) if ann_returns else 0.0
+        best_ann = float(np.max(ann_returns)) if ann_returns else 0.0
+        worst_ann = float(np.min(ann_returns)) if ann_returns else 0.0
+        median_ann = float(np.median(ann_returns)) if ann_returns else 0.0
+        top10 = float(np.percentile(ann_returns, 90)) if ann_returns else 0.0
+        bottom10 = float(np.percentile(ann_returns, 10)) if ann_returns else 0.0
 
         return {
             "total_trades": len(closed_trades),
@@ -261,7 +290,7 @@ class AdvancedTradingAnalytics:
             "median_annualized_trade": round(median_ann, 2),
             "top_10pct_annualized_trade": round(top10, 2),
             "bottom_10pct_annualized_trade": round(bottom10, 2),
-            "xirr": 0.0,   # Reserved for future date-aware expansion
+            "xirr": 0.0,  # Reserved for future date-aware expansion
             "avg_capital_per_year": round(STARTING_THB, 2),
         }
 
@@ -289,8 +318,8 @@ def _load_portfolio() -> dict:
             raw = json.load(f)
             # Bot uses different key names — normalise here
             normalised = {
-                "money":      raw.get("money", raw.get("THB_Balance", STARTING_THB)),
-                "gold_gram":  raw.get("gold_gram", raw.get("Gold_Gram", 0.0)),
+                "money": raw.get("money", raw.get("THB_Balance", STARTING_THB)),
+                "gold_gram": raw.get("gold_gram", raw.get("Gold_Gram", 0.0)),
                 "last_price": raw.get("last_price", 0.0),
             }
             return {**defaults, **normalised}
@@ -313,11 +342,11 @@ def _build_nav_series(logs: list[dict]) -> list[dict]:
 
 def _extract_moe(entry: dict) -> dict:
     return {
-        "eco":          entry.get("eco_report", ""),
-        "quant":        entry.get("quant_report", ""),
-        "currency":     entry.get("currency_report", ""),
-        "lstm_signal":  entry.get("lstm_signal", "N/A"),
-        "lstm_prob":    entry.get("lstm_prob", "N/A"),
+        "eco": entry.get("eco_report", ""),
+        "quant": entry.get("quant_report", ""),
+        "currency": entry.get("currency_report", ""),
+        "lstm_signal": entry.get("lstm_signal", "N/A"),
+        "lstm_prob": entry.get("lstm_prob", "N/A"),
     }
 
 
@@ -383,7 +412,8 @@ class PendingSignalResponse(BaseModel):
 
 
 class ExecuteRequest(BaseModel):
-    action: str   # "BUY" | "SELL" | "HOLD"
+    action: str  # "BUY" | "SELL" | "HOLD"
+    timeout: bool = False
 
 
 class ExecuteResponse(BaseModel):
@@ -398,7 +428,6 @@ class BotStatusResponse(BaseModel):
     status: str
     next_run: Optional[float] = None
     pending_signal_exists: bool
- 
 
 
 # ---------------------------------------------------------------------------
@@ -435,29 +464,41 @@ def get_history():
     trades = []
     for entry in logs:
         try:
-            price_val = float(entry.get("price", 0)) if str(entry.get("price", "MARKET")).upper() != "MARKET" else 0.0
+            price_val = (
+                float(entry.get("price", 0))
+                if str(entry.get("price", "MARKET")).upper() != "MARKET"
+                else 0.0
+            )
         except (ValueError, TypeError):
             price_val = 0.0
-        trades.append(TradeEntry(
-            date=str(entry.get("date", "")),
-            action=str(entry.get("action", "HOLD")).upper(),
-            executed_action=str(entry.get("executed_action", entry.get("action", "HOLD"))).upper(),
-            price=price_val,
-            amount=str(entry.get("amount", "")),
-            reason=str(entry.get("reason", "")),
-            nav=entry.get("nav"),
-            eco_report=entry.get("eco_report"),
-            quant_report=entry.get("quant_report"),
-            currency_report=entry.get("currency_report"),
-            lstm_signal=entry.get("lstm_signal"),
-            lstm_prob=entry.get("lstm_prob"),
-        ))
+        trades.append(
+            TradeEntry(
+                date=str(entry.get("date", "")),
+                action=str(entry.get("action", "HOLD")).upper(),
+                executed_action=str(
+                    entry.get("executed_action", entry.get("action", "HOLD"))
+                ).upper(),
+                price=price_val,
+                amount=str(entry.get("amount", "")),
+                reason=str(entry.get("reason", "")),
+                nav=entry.get("nav"),
+                eco_report=entry.get("eco_report"),
+                quant_report=entry.get("quant_report"),
+                currency_report=entry.get("currency_report"),
+                lstm_signal=entry.get("lstm_signal"),
+                lstm_prob=entry.get("lstm_prob"),
+            )
+        )
 
     latest_moe: dict = {}
     for entry in reversed(logs):
         moe = _extract_moe(entry)
         if any(moe.values()):
-            latest_moe = {**moe, "date": entry.get("date", ""), "reason": entry.get("reason", "")}
+            latest_moe = {
+                **moe,
+                "date": entry.get("date", ""),
+                "reason": entry.get("reason", ""),
+            }
             break
 
     return HistoryResponse(trades=list(reversed(trades)), latest_moe=latest_moe)
@@ -540,7 +581,6 @@ def get_pending_signal():
         portfolio=data.get("portfolio"),
         timestamp=data.get("timestamp"),
     )
- 
 
 
 @app.post("/api/bot/execute", response_model=ExecuteResponse)
@@ -563,7 +603,9 @@ def execute_decision(req: ExecuteRequest):
         with PENDING_FILE.open(encoding="utf-8") as f:
             data = json.load(f)
     except (json.JSONDecodeError, OSError) as e:
-        raise HTTPException(status_code=500, detail=f"Failed to read pending signal: {e}")
+        raise HTTPException(
+            status_code=500, detail=f"Failed to read pending signal: {e}"
+        )
 
     if data.get("status") != "AWAITING_USER":
         raise HTTPException(
@@ -572,6 +614,12 @@ def execute_decision(req: ExecuteRequest):
         )
 
     # Write user action — the bot polls for this
+    # ถ้า timeout หมายถึง user ไม่ได้กดอะไร
+    # บังคับ HOLD เท่านั้น
+
+    if req.timeout:
+        action = "HOLD"
+
     data["user_action"] = action
     data["user_action_at"] = datetime.now().isoformat()
     data["status"] = "USER_CONFIRMED"
@@ -580,8 +628,35 @@ def execute_decision(req: ExecuteRequest):
         with PENDING_FILE.open("w", encoding="utf-8") as f:
             json.dump(data, f, indent=2)
     except OSError as e:
-        raise HTTPException(status_code=500, detail=f"Failed to write user decision: {e}")
+        raise HTTPException(
+            status_code=500, detail=f"Failed to write user decision: {e}"
+        )
+    # =========================
+    # SAVE TRADE HISTORY
+    # =========================
 
+    logs = _load_logs()
+
+    portfolio = _load_portfolio()
+
+    last_price = float(portfolio.get("last_price", 0))
+
+    new_log = {
+        "date": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        # AI แนะนำอะไร
+        "action": data.get("ai_action", "HOLD"),
+        # User กดอะไรจริง
+        "executed_action": action,
+        "price": last_price,
+        "amount": "No trade" if action == "HOLD" else f"{req.action}",
+        "reason": data.get("ai_reason", "Manual decision"),
+        "nav": float(portfolio.get("money", 1500)),
+    }
+
+    logs.append(new_log)
+
+    with LOG_FILE.open("w", encoding="utf-8") as f:
+        json.dump(logs, f, indent=2, ensure_ascii=False)
     return ExecuteResponse(
         success=True,
         message=f"Decision '{action}' written. Bot will execute shortly.",
@@ -607,8 +682,21 @@ def seed_demo_data():
     dt = datetime(2026, 3, 1, 9, 0, 0)
 
     actions_seq = [
-        "BUY","HOLD","HOLD","BUY","HOLD","SELL","HOLD","BUY",
-        "HOLD","SELL","HOLD","HOLD","BUY","HOLD","SELL",
+        "BUY",
+        "HOLD",
+        "HOLD",
+        "BUY",
+        "HOLD",
+        "SELL",
+        "HOLD",
+        "BUY",
+        "HOLD",
+        "SELL",
+        "HOLD",
+        "HOLD",
+        "BUY",
+        "HOLD",
+        "SELL",
     ]
 
     for act in actions_seq:
@@ -633,24 +721,28 @@ def seed_demo_data():
             amount_str = "No trade"
 
         nav = cash + gold * price
-        entries.append({
-            "date": dt.strftime("%Y-%m-%d %H:%M:%S"),
-            "action": act,
-            "executed_action": executed,
-            "price": round(price, 2),
-            "amount": amount_str,
-            "reason": (
-                "Bullish momentum detected." if act == "BUY"
-                else "Profit target reached." if act == "SELL"
-                else "Consolidation phase, monitoring."
-            ),
-            "nav": round(nav, 2),
-            "eco_report": "Global inflation easing; gold demand moderate. SENTIMENT SCORE: 6",
-            "quant_report": f"RSI at {random.randint(40,65)}; EMA trending {'up' if random.random()>0.5 else 'flat'}. MOMENTUM SCORE: {random.randint(5,8)}",
-            "currency_report": "THB stable vs USD. CURRENCY RISK SCORE: 4",
-            "lstm_signal": act if act != "HOLD" else "HOLD",
-            "lstm_prob": f"{random.uniform(0.45, 0.65):.3f}",
-        })
+        entries.append(
+            {
+                "date": dt.strftime("%Y-%m-%d %H:%M:%S"),
+                "action": act,
+                "executed_action": executed,
+                "price": round(price, 2),
+                "amount": amount_str,
+                "reason": (
+                    "Bullish momentum detected."
+                    if act == "BUY"
+                    else "Profit target reached."
+                    if act == "SELL"
+                    else "Consolidation phase, monitoring."
+                ),
+                "nav": round(nav, 2),
+                "eco_report": "Global inflation easing; gold demand moderate. SENTIMENT SCORE: 6",
+                "quant_report": f"RSI at {random.randint(40, 65)}; EMA trending {'up' if random.random() > 0.5 else 'flat'}. MOMENTUM SCORE: {random.randint(5, 8)}",
+                "currency_report": "THB stable vs USD. CURRENCY RISK SCORE: 4",
+                "lstm_signal": act if act != "HOLD" else "HOLD",
+                "lstm_prob": f"{random.uniform(0.45, 0.65):.3f}",
+            }
+        )
         dt += timedelta(hours=random.randint(4, 12))
 
     LOG_FILE.write_text(json.dumps(entries, indent=2, ensure_ascii=False))

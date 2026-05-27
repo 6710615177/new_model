@@ -13,12 +13,14 @@ from groq import Groq
 from datetime import datetime, time as dt_time, timedelta
 from tensorflow.keras.models import load_model
 
-warnings.filterwarnings('ignore')
+warnings.filterwarnings("ignore")
 
 # =====================================================================
 # 1. MASTER CONFIGURATION (HSH Rules + Uni API)
 # =====================================================================
-GROQ_API_KEYS = [k for k in os.getenv("GROQ_KEYS", "YOUR_GROQ_API_KEY_HERE").split(",") if k.strip()]
+GROQ_API_KEYS = [
+    k for k in os.getenv("GROQ_KEYS", "YOUR_GROQ_API_KEY_HERE").split(",") if k.strip()
+]
 
 # 🚨 UNIVERSITY API SETTINGS
 ENABLE_UNIVERSITY_API = True
@@ -46,19 +48,22 @@ PENDING_SIGNAL_FILE = "pending_signal.json"
 BOT_STATUS_FILE = "bot_status.json"
 # How long (seconds) to wait for a user decision before auto-executing
 # Set to 0 to wait indefinitely.
-USER_DECISION_TIMEOUT = 300   # 5 minutes
+USER_DECISION_TIMEOUT = 300  # 5 minutes
 # Poll interval while waiting for user decision
-POLL_INTERVAL = 3             # seconds
+POLL_INTERVAL = 3  # seconds
 
 TRADE_QUOTAS = {
-    "WD_Morning": 2, "WD_Afternoon": 2, "WD_Evening": 2,
-    "WD_Late_Night": 0, "WE_Active": 2
+    "WD_Morning": 2,
+    "WD_Afternoon": 2,
+    "WD_Evening": 2,
+    "WD_Late_Night": 0,
+    "WE_Active": 2,
 }
 
 # 📰 News Sources
 NEWS_SOURCES = [
     ("ForexFactory", "https://nfs.faireconomy.media/ff_calendar_thisweek.json"),
-    ("Investing.com", "https://api.investing.com/api/financials/economic-calendar")
+    ("Investing.com", "https://api.investing.com/api/financials/economic-calendar"),
 ]
 
 # =====================================================================
@@ -92,7 +97,7 @@ Mathematical Signal: {lstm_signal}
 FORMAT (3 LINES STRICTLY):
 ACTION: [BUY / SELL / HOLD]
 AMOUNT_THB: [Enter number e.g. 1000, 1500, or ALL]
-REASONING: [1 sentence logical synthesis of LSTM and Experts.]"""
+REASONING: [1 sentence logical synthesis of LSTM and Experts.]""",
 }
 
 
@@ -104,15 +109,22 @@ class AdvancedTradingAnalytics:
     def calculate_days_held(buy_date, sell_date):
         fmt = "%Y-%m-%d %H:%M:%S"
         b = datetime.strptime(buy_date, fmt) if isinstance(buy_date, str) else buy_date
-        s = datetime.strptime(sell_date, fmt) if isinstance(sell_date, str) else sell_date
+        s = (
+            datetime.strptime(sell_date, fmt)
+            if isinstance(sell_date, str)
+            else sell_date
+        )
         return max((s - b).total_seconds() / 86400.0, 1.0)
 
     @staticmethod
     def generate_full_report(closed_trades, unrealized_pl):
         if not closed_trades:
-            return {"Status": "No Closed Trades", "Unrealized P/L": f"{unrealized_pl:.2f} THB"}
+            return {
+                "Status": "No Closed Trades",
+                "Unrealized P/L": f"{unrealized_pl:.2f} THB",
+            }
 
-        profits = [t['profit'] for t in closed_trades]
+        profits = [t["profit"] for t in closed_trades]
         wins = [p for p in profits if p > 0]
         losses = [p for p in profits if p <= 0]
 
@@ -123,8 +135,8 @@ class AdvancedTradingAnalytics:
 
         ann_returns = []
         for t in closed_trades:
-            if t.get('buy_amount', 0) > 0:
-                r = (t['profit'] / t['buy_amount']) / t['days_held'] * 365.0 * 100.0
+            if t.get("buy_amount", 0) > 0:
+                r = (t["profit"] / t["buy_amount"]) / t["days_held"] * 365.0 * 100.0
                 ann_returns.append(r)
 
         sharpe = 0
@@ -152,6 +164,7 @@ class AdvancedTradingAnalytics:
 # =====================================================================
 _groq_key_index = 0
 
+
 def get_groq_key():
     global _groq_key_index
     key = GROQ_API_KEYS[_groq_key_index % len(GROQ_API_KEYS)]
@@ -167,9 +180,10 @@ def ask_groq(prompt_text, retries=3):
                 model="llama-3.1-70b-versatile",
                 messages=[
                     {"role": "system", "content": PROMPTS["system"]},
-                    {"role": "user", "content": prompt_text}
+                    {"role": "user", "content": prompt_text},
                 ],
-                max_tokens=300, temperature=0.3
+                max_tokens=300,
+                temperature=0.3,
             )
             return response.choices[0].message.content.strip()
         except Exception as e:
@@ -189,25 +203,35 @@ def get_live_market_data():
         if xau_hist.empty or thb_hist.empty:
             return None
 
-        xau_price = float(xau_hist['Close'].dropna().iloc[-1])
-        thb_rate = float(thb_hist['Close'].dropna().iloc[-1])
+        xau_price = float(xau_hist["Close"].dropna().iloc[-1])
+        thb_rate = float(thb_hist["Close"].dropna().iloc[-1])
 
-        xau_closes = xau_hist['Close'].dropna()
+        xau_closes = xau_hist["Close"].dropna()
         rsi = calculate_rsi(xau_closes)
         ema20 = float(xau_closes.ewm(span=20).mean().iloc[-1])
         ema50 = float(xau_closes.ewm(span=50).mean().iloc[-1])
-        ema_signal = "BULLISH (EMA20 > EMA50)" if ema20 > ema50 else "BEARISH (EMA20 < EMA50)"
+        ema_signal = (
+            "BULLISH (EMA20 > EMA50)" if ema20 > ema50 else "BEARISH (EMA20 < EMA50)"
+        )
 
-        thb_closes = thb_hist['Close'].dropna()
-        thb_trend = "STRENGTHENING" if len(thb_closes) >= 2 and thb_closes.iloc[-1] < thb_closes.iloc[-2] else "WEAKENING"
+        thb_closes = thb_hist["Close"].dropna()
+        thb_trend = (
+            "STRENGTHENING"
+            if len(thb_closes) >= 2 and thb_closes.iloc[-1] < thb_closes.iloc[-2]
+            else "WEAKENING"
+        )
 
         hsh_sell = round(xau_price / 31.1035 * thb_rate * BAHT_TO_GRAM, 2)
         hsh_buy = round(hsh_sell * 0.993, 2)
 
         return {
-            'xau_price': xau_price, 'current_thb': thb_rate,
-            'rsi': rsi, 'ema_signal': ema_signal,
-            'thb_trend': thb_trend, 'HSH_Sell': hsh_sell, 'HSH_Buy': hsh_buy
+            "xau_price": xau_price,
+            "current_thb": thb_rate,
+            "rsi": rsi,
+            "ema_signal": ema_signal,
+            "thb_trend": thb_trend,
+            "HSH_Sell": hsh_sell,
+            "HSH_Buy": hsh_buy,
         }
     except Exception as e:
         print(f"[MARKET] Error: {e}")
@@ -231,7 +255,7 @@ def get_lstm_prediction(mkt):
         scaler = joblib.load("models/scaler.pkl")
 
         df = pd.read_csv(HISTORICAL_CSV)
-        features = ['Close', 'RSI', 'EMA_20', 'MACD', 'BB_Upper', 'BB_Lower']
+        features = ["Close", "RSI", "EMA_20", "MACD", "BB_Upper", "BB_Lower"]
         data = df[features].values[-WINDOW_SIZE:]
 
         if len(data) < WINDOW_SIZE:
@@ -241,7 +265,13 @@ def get_lstm_prediction(mkt):
         X = scaled.reshape(1, WINDOW_SIZE, len(features))
         prob = float(model.predict(X, verbose=0)[0][0])
 
-        signal = "BUY" if prob > BUY_THRESHOLD else "SELL" if prob < SELL_THRESHOLD else "HOLD"
+        signal = (
+            "BUY"
+            if prob > BUY_THRESHOLD
+            else "SELL"
+            if prob < SELL_THRESHOLD
+            else "HOLD"
+        )
         return f"{prob:.3f}", signal
     except Exception as e:
         print(f"[LSTM] Model unavailable: {e}")
@@ -254,9 +284,17 @@ def get_news():
         r = requests.get(NEWS_SOURCES[0][1], timeout=5)
         if r.ok:
             events = r.json()
-            gold_keywords = ['gold', 'inflation', 'fed', 'dollar', 'interest rate', 'cpi', 'gdp']
+            gold_keywords = [
+                "gold",
+                "inflation",
+                "fed",
+                "dollar",
+                "interest rate",
+                "cpi",
+                "gdp",
+            ]
             for item in events[:20]:
-                title = item.get('title', '').lower()
+                title = item.get("title", "").lower()
                 if any(kw in title for kw in gold_keywords):
                     news_items.append(f"[ForexFactory] {item.get('title')}")
     except:
@@ -295,8 +333,10 @@ def get_trading_period(now):
 def load_save_portfolio(action, data=None):
     if action == "load":
         default = {
-            "THB_Balance": STARTING_THB, "Gold_Gram": 0.0,
-            "Current_Date": str(datetime.now().date()), "Trades_Count": 0
+            "THB_Balance": STARTING_THB,
+            "Gold_Gram": 0.0,
+            "Current_Date": str(datetime.now().date()),
+            "Trades_Count": 0,
         }
         if os.path.exists(PORTFOLIO_FILE):
             try:
@@ -330,27 +370,54 @@ def parse_logs_to_metrics(current_price):
                 try:
                     g = float(amt_str.split("g")[0].strip())
                     thb = float(amt_str.split("(")[1].split(" ")[0].replace(",", ""))
-                    open_lots.append({"grams": g, "thb": thb, "price_per_g": thb / g if g else 0, "date": date_str})
+                    open_lots.append(
+                        {
+                            "grams": g,
+                            "thb": thb,
+                            "price_per_g": thb / g if g else 0,
+                            "date": date_str,
+                        }
+                    )
                 except:
                     pass
             elif act == "SELL":
                 try:
                     g_sold = float(amt_str.split("Sold ")[1].split("g")[0])
-                    thb_recv = float(amt_str.split("(")[1].split(" ")[0].replace(",", ""))
+                    thb_recv = float(
+                        amt_str.split("(")[1].split(" ")[0].replace(",", "")
+                    )
                     sell_pg = thb_recv / g_sold if g_sold else 0
                     while g_sold > 1e-9 and open_lots:
                         lot = open_lots[0]
                         if lot["grams"] <= g_sold + 1e-9:
                             profit = lot["grams"] * sell_pg - lot["thb"]
-                            days = AdvancedTradingAnalytics.calculate_days_held(lot["date"], date_str)
-                            closed.append({"buy_amount": lot["thb"], "sell_amount": lot["grams"] * sell_pg, "days_held": days, "profit": profit})
+                            days = AdvancedTradingAnalytics.calculate_days_held(
+                                lot["date"], date_str
+                            )
+                            closed.append(
+                                {
+                                    "buy_amount": lot["thb"],
+                                    "sell_amount": lot["grams"] * sell_pg,
+                                    "days_held": days,
+                                    "profit": profit,
+                                }
+                            )
                             g_sold -= lot["grams"]
                             open_lots.pop(0)
                         else:
                             pb = g_sold * lot["price_per_g"]
                             ps = g_sold * sell_pg
-                            days = AdvancedTradingAnalytics.calculate_days_held(lot["date"], date_str)
-                            closed.append({"buy_amount": pb, "sell_amount": ps, "days_held": days, "profit": ps - pb})
+                            days = AdvancedTradingAnalytics.calculate_days_held(
+                                lot["date"], date_str
+                            )
+                            closed.append(
+                                {
+                                    "buy_amount": pb,
+                                    "sell_amount": ps,
+                                    "days_held": days,
+                                    "profit": ps - pb,
+                                }
+                            )
                             lot["grams"] -= g_sold
                             lot["thb"] -= g_sold * lot["price_per_g"]
                             g_sold = 0
@@ -362,7 +429,9 @@ def parse_logs_to_metrics(current_price):
         return [], 0.0
 
 
-def push_log_to_server(action, price, reason, amount, current_nav, ai_action, user_action):
+def push_log_to_server(
+    action, price, reason, amount, current_nav, ai_action, user_action
+):
     if not ENABLE_UNIVERSITY_API:
         return
 
@@ -374,17 +443,29 @@ def push_log_to_server(action, price, reason, amount, current_nav, ai_action, us
         safe_price = "MARKET"
 
     payload = {
-        "action": safe_action, "price": safe_price,
-        "reason": reason.strip() if reason else f"Executed {safe_action} based on AI evaluation.",
-        "signal_source": "LSTM+MoE_Hybrid", "executed_amount": amount,
-        "net_asset_value": current_nav, "ai_intended_action": ai_action,
-        "user_override_action": user_action
+        "action": safe_action,
+        "price": safe_price,
+        "reason": reason.strip()
+        if reason
+        else f"Executed {safe_action} based on AI evaluation.",
+        "signal_source": "LSTM+MoE_Hybrid",
+        "executed_amount": amount,
+        "net_asset_value": current_nav,
+        "ai_intended_action": ai_action,
+        "user_override_action": user_action,
     }
     try:
-        headers = {"Authorization": f"Bearer {TEAM_API_KEY}", "Content-Type": "application/json"}
-        res = requests.post(f"{LOG_BASE_URL}/logs", headers=headers, json=payload, timeout=5)
+        headers = {
+            "Authorization": f"Bearer {TEAM_API_KEY}",
+            "Content-Type": "application/json",
+        }
+        res = requests.post(
+            f"{LOG_BASE_URL}/logs", headers=headers, json=payload, timeout=5
+        )
         if res.status_code == 201:
-            print(f"[API SYNC] ✅ Success (Log ID: {res.json().get('data', {}).get('id', 'N/A')})")
+            print(
+                f"[API SYNC] ✅ Success (Log ID: {res.json().get('data', {}).get('id', 'N/A')})"
+            )
         else:
             print(f"[API SYNC] ❌ Failed: HTTP {res.status_code}")
     except Exception as e:
@@ -396,10 +477,19 @@ def push_log_to_server(action, price, reason, amount, current_nav, ai_action, us
 #    Replace terminal input() with a file-based signal mechanism.
 # =====================================================================
 
-def write_pending_signal(ai_act: str, ai_amt: str, ai_reason: str,
-                          eco: str, quant: str, currency: str,
-                          lstm_prob: str, lstm_sig: str,
-                          mkt: dict, port: dict):
+
+def write_pending_signal(
+    ai_act: str,
+    ai_amt: str,
+    ai_reason: str,
+    eco: str,
+    quant: str,
+    currency: str,
+    lstm_prob: str,
+    lstm_sig: str,
+    mkt: dict,
+    port: dict,
+):
     """
     Write the AI analysis result to pending_signal.json.
     Status 'AWAITING_USER' means the frontend should display the Decision Modal.
@@ -428,7 +518,7 @@ def write_pending_signal(ai_act: str, ai_amt: str, ai_reason: str,
             "gold_gram": port.get("Gold_Gram"),
             "trades_count": port.get("Trades_Count"),
         },
-        "user_action": None   # Will be filled by the backend /execute endpoint
+        "user_action": None,  # Will be filled by the backend /execute endpoint
     }
     with open(PENDING_SIGNAL_FILE, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2)
@@ -438,40 +528,59 @@ def write_pending_signal(ai_act: str, ai_amt: str, ai_reason: str,
 def wait_for_user_decision(ai_act: str) -> tuple[str, str]:
     """
     Poll pending_signal.json until the user has set 'user_action'.
-    Returns (final_action, user_log_label).
 
-    If USER_DECISION_TIMEOUT > 0 and timeout expires, fall back to AI action.
-    If ai_act is HOLD we skip waiting (HOLD is auto-enforced, no user choice).
+    If timeout expires and user does NOT choose anything:
+    -> FORCE HOLD
     """
+
     if ai_act == "HOLD":
         print("[PENDING] AI decided HOLD — auto-executing without user input.")
         _clear_pending_signal()
-        return "HOLD", "AUTO (Forced Hold)"
+        return "HOLD", "AUTO_HOLD"
 
-    print(f"[PENDING] Waiting for user decision... (timeout={USER_DECISION_TIMEOUT}s, poll={POLL_INTERVAL}s)")
-    deadline = time.time() + USER_DECISION_TIMEOUT if USER_DECISION_TIMEOUT > 0 else float("inf")
+    print(
+        f"[PENDING] Waiting for user decision... "
+        f"(timeout={USER_DECISION_TIMEOUT}s, poll={POLL_INTERVAL}s)"
+    )
+
+    deadline = (
+        time.time() + USER_DECISION_TIMEOUT
+        if USER_DECISION_TIMEOUT > 0
+        else float("inf")
+    )
 
     while time.time() < deadline:
         try:
             if os.path.exists(PENDING_SIGNAL_FILE):
                 with open(PENDING_SIGNAL_FILE, "r", encoding="utf-8") as f:
                     data = json.load(f)
+
                 user_action = data.get("user_action")
+
                 if user_action and user_action.upper() in ("BUY", "SELL", "HOLD"):
                     chosen = user_action.upper()
+
                     label = f"USER_{chosen}"
+
                     print(f"[PENDING] ✅ User chose: {chosen}")
+
                     _clear_pending_signal()
+
                     return chosen, label
+
         except Exception as e:
             print(f"[PENDING] Read error: {e}")
 
         time.sleep(POLL_INTERVAL)
 
-    # Timeout — fall back to AI decision
-    print(f"[PENDING] ⏱ Timeout reached. Defaulting to AI action: {ai_act}")
+    # IMPORTANT:
+    # ถ้า timeout และ user ไม่กดอะไร
+    # ห้าม execute BUY/SELL เด็ดขาด
+    print("[PENDING] ⏱ Timeout reached. FORCING HOLD.")
+
     _clear_pending_signal()
-    return ai_act, "TIMEOUT/AUTO"
+
+    return "HOLD", "TIMEOUT_HOLD"
 
 
 def _clear_pending_signal():
@@ -484,7 +593,9 @@ def _clear_pending_signal():
         print(f"[PENDING] Clear error: {e}")
 
 
-def write_bot_status(status: str, last_run: float, next_run=None, cycle_minutes: int = RUN_EVERY_MINUTES):
+def write_bot_status(
+    status: str, last_run: float, next_run=None, cycle_minutes: int = RUN_EVERY_MINUTES
+):
     payload = {
         "status": status,
         "last_run": float(last_run),
@@ -503,7 +614,9 @@ def write_bot_status(status: str, last_run: float, next_run=None, cycle_minutes:
 # =====================================================================
 def run_firm():
     now = datetime.now()
-    print(f"\n{'=' * 65}\nAI HYBRID ENGINE SESSION: {now.strftime('%Y-%m-%d %H:%M:%S')}\n{'=' * 65}")
+    print(
+        f"\n{'=' * 65}\nAI HYBRID ENGINE SESSION: {now.strftime('%Y-%m-%d %H:%M:%S')}\n{'=' * 65}"
+    )
     write_bot_status("analyzing", time.time(), None)
 
     p_key, p_name, active = get_trading_period(now)
@@ -514,9 +627,9 @@ def run_firm():
         return
 
     port = load_save_portfolio("load")
-    if port.get('Current_Date') != str(now.date()):
-        port['Current_Date'] = str(now.date())
-        port['Trades_Count'] = 0
+    if port.get("Current_Date") != str(now.date()):
+        port["Current_Date"] = str(now.date())
+        port["Trades_Count"] = 0
         load_save_portfolio("save", port)
 
     mkt = get_live_market_data()
@@ -526,9 +639,9 @@ def run_firm():
         write_bot_status("sleeping", time.time(), next_run_ts)
         return
 
-    price_buy_g = mkt['HSH_Sell'] / BAHT_TO_GRAM
-    price_sell_g = mkt['HSH_Buy'] / BAHT_TO_GRAM
-    nav = port['THB_Balance'] + (port['Gold_Gram'] * price_sell_g)
+    price_buy_g = mkt["HSH_Sell"] / BAHT_TO_GRAM
+    price_sell_g = mkt["HSH_Buy"] / BAHT_TO_GRAM
+    nav = port["THB_Balance"] + (port["Gold_Gram"] * price_sell_g)
 
     # 1. Print CN240 Metrics
     closed, unrealized = parse_logs_to_metrics(price_sell_g)
@@ -537,7 +650,9 @@ def run_firm():
     for k, v in report.items():
         print(f"  * {k:<28}: {v:>12}")
 
-    print(f"\n[ ASSETS ] Cash: {port['THB_Balance']:,.2f} | Gold: {port['Gold_Gram']:.4f}g | NAV: {nav:,.2f}")
+    print(
+        f"\n[ ASSETS ] Cash: {port['THB_Balance']:,.2f} | Gold: {port['Gold_Gram']:.4f}g | NAV: {nav:,.2f}"
+    )
 
     # 2. Get LSTM Prediction
     lstm_prob, lstm_sig = get_lstm_prediction(mkt)
@@ -555,7 +670,7 @@ def run_firm():
 
     # 4. Manager Agent Decision
     target_trades = TRADE_QUOTAS.get(p_key, 0)
-    current_trades = port['Trades_Count']
+    current_trades = port["Trades_Count"]
     quota_rule = (
         f"QUOTA: You have done {current_trades} trades. "
         f"The MINIMUM requirement is {target_trades}. "
@@ -564,16 +679,24 @@ def run_firm():
     if "WE_" in p_key:
         quota_rule += " WEEKEND MODE: Market is illiquid. Trade minimum sizes."
 
-    decision = ask_groq(PROMPTS["manager"].format(
-        balance=port['THB_Balance'], gold_gram=port['Gold_Gram'],
-        price_per_gram_buy=price_buy_g, price_per_gram_sell=price_sell_g,
-        lstm_prob=lstm_prob, lstm_signal=lstm_sig,
-        eco=eco, quant=quant, currency=currency,
-        trade_min=TRADE_MIN_THB, quota_instruction=quota_rule
-    ))
+    decision = ask_groq(
+        PROMPTS["manager"].format(
+            balance=port["THB_Balance"],
+            gold_gram=port["Gold_Gram"],
+            price_per_gram_buy=price_buy_g,
+            price_per_gram_sell=price_sell_g,
+            lstm_prob=lstm_prob,
+            lstm_signal=lstm_sig,
+            eco=eco,
+            quant=quant,
+            currency=currency,
+            trade_min=TRADE_MIN_THB,
+            quota_instruction=quota_rule,
+        )
+    )
 
     ai_act, ai_amt, ai_reason = "HOLD", "0", "Default"
-    for line in decision.split('\n'):
+    for line in decision.split("\n"):
         if "ACTION:" in line.upper():
             ai_act = line.split(":", 1)[1].strip().upper()
         elif "AMOUNT_THB:" in line.upper():
@@ -581,44 +704,47 @@ def run_firm():
         elif "REASONING:" in line.upper():
             ai_reason = line.split(":", 1)[1].strip()
 
-    print(f"\n[ 👔 MANAGER AGENT DECISION ]\n  * Action: {ai_act} | Amount: {ai_amt}\n  * Reason: {ai_reason}")
+    print(
+        f"\n[ 👔 MANAGER AGENT DECISION ]\n  * Action: {ai_act} | Amount: {ai_amt}\n  * Reason: {ai_reason}"
+    )
     print(f"  * Minimum Quota Progress: {current_trades}/{target_trades}")
 
     # ── NEW: Write pending signal and wait for user decision ──────────
-    write_pending_signal(ai_act, ai_amt, ai_reason, eco, quant, currency,
-                         lstm_prob, lstm_sig, mkt, port)
+    write_pending_signal(
+        ai_act, ai_amt, ai_reason, eco, quant, currency, lstm_prob, lstm_sig, mkt, port
+    )
 
     final_act, user_log = wait_for_user_decision(ai_act)
     # ─────────────────────────────────────────────────────────────────
 
     # 5. Execution (HSH Rules)
-    act, exec_amt, exec_price = "HOLD", "0", mkt['HSH_Sell']
+    act, exec_amt, exec_price = "HOLD", "0", mkt["HSH_Sell"]
 
-    if final_act == "BUY" and port['THB_Balance'] >= TRADE_MIN_THB:
+    if final_act == "BUY" and port["THB_Balance"] >= TRADE_MIN_THB:
         try:
             target = float(ai_amt.replace(",", ""))
         except ValueError:
-            target = port['THB_Balance']
-        target = min(port['THB_Balance'], max(TRADE_MIN_THB, target))
+            target = port["THB_Balance"]
+        target = min(port["THB_Balance"], max(TRADE_MIN_THB, target))
         g = round(target / price_buy_g, 4)
-        port['Gold_Gram'] += g
-        port['THB_Balance'] -= target
+        port["Gold_Gram"] += g
+        port["THB_Balance"] -= target
         act = "BUY"
         exec_amt = f"{g}g ({target:,.2f} THB)"
-        exec_price = mkt['HSH_Sell']
+        exec_price = mkt["HSH_Sell"]
         print(f"\n[EXECUTION] BUY: {exec_amt}")
-        port['Trades_Count'] += 1
+        port["Trades_Count"] += 1
 
-    elif final_act == "SELL" and port['Gold_Gram'] > 0:
-        g = port['Gold_Gram']
+    elif final_act == "SELL" and port["Gold_Gram"] > 0:
+        g = port["Gold_Gram"]
         cash = round(g * price_sell_g, 2)
-        port['THB_Balance'] += cash
-        port['Gold_Gram'] = 0.0
+        port["THB_Balance"] += cash
+        port["Gold_Gram"] = 0.0
         act = "SELL"
         exec_amt = f"Sold {g:.4f}g ({cash:,.2f} THB)"
-        exec_price = mkt['HSH_Buy']
+        exec_price = mkt["HSH_Buy"]
         print(f"\n[EXECUTION] SELL: {exec_amt}")
-        port['Trades_Count'] += 1
+        port["Trades_Count"] += 1
 
     else:
         act = "HOLD"
@@ -634,20 +760,22 @@ def run_firm():
     if os.path.isfile(LOG_FILE_NAME):
         with open(LOG_FILE_NAME, "r", encoding="utf-8") as f:
             logs = json.load(f)
-    logs.append({
-        "date": now.strftime('%Y-%m-%d %H:%M:%S'),
-        "action": ai_act,
-        "executed_action": act,
-        "price": exec_price,
-        "amount": exec_amt,
-        "reason": ai_reason,
-        "nav": nav,
-        "eco_report": eco,
-        "quant_report": quant,
-        "currency_report": currency,
-        "lstm_signal": lstm_sig,
-        "lstm_prob": lstm_prob,
-    })
+    logs.append(
+        {
+            "date": now.strftime("%Y-%m-%d %H:%M:%S"),
+            "action": ai_act,
+            "executed_action": act,
+            "price": exec_price,
+            "amount": exec_amt,
+            "reason": ai_reason,
+            "nav": nav,
+            "eco_report": eco,
+            "quant_report": quant,
+            "currency_report": currency,
+            "lstm_signal": lstm_sig,
+            "lstm_prob": lstm_prob,
+        }
+    )
     with open(LOG_FILE_NAME, "w", encoding="utf-8") as f:
         json.dump(logs, f, indent=4, ensure_ascii=False)
 

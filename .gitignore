@@ -1,0 +1,26 @@
+# --- Python & Virtual Environments ---
+**/__pycache__/
+*.pyc
+backend/.venv/
+backend/venv/
+
+# --- Frontend & Dependencies ---
+**/node_modules/
+.DS_Store
+Thumbs.db
+
+# --- AI Models, Data & Logs (ไฟล์ขนาดใหญ่และไฟล์ที่เปลี่ยนบ่อย) ---
+*.pkl
+*.keras
+*.csv
+backend/output/
+backend/bot_process.log
+
+# --- Local State & Configs (ไฟล์ JSON ที่บอทเขียนทับตลอดเวลา) ---
+backend/bot_status.json
+backend/live_gold_log.json
+backend/pending_signal.json
+backend/portfolio.json
+backend/price_history.json
+frontend/portfolio.json
+frontend/price_history.json
